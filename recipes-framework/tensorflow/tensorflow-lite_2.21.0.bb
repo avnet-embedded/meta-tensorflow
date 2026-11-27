@@ -63,6 +63,7 @@ export CUSTOM_BAZEL_FLAGS = " \
     --crosstool_top=@local_config_yocto_compiler//:toolchain \
     --host_crosstool_top=@bazel_tools//tools/cpp:toolchain \
     --platforms=@local_config_yocto_compiler//:linux_${BAZEL_TARGET_CPU} \
+    --repo_env=TF_PYTHON_VERSION=3.14 \
 "
 
 do_compile () {
@@ -72,7 +73,6 @@ do_compile () {
     ${BAZEL} build \
         ${CUSTOM_BAZEL_FLAGS} \
         --copt -DTF_LITE_DISABLE_X86_NEON --copt -DMESA_EGL_NO_X11_HEADERS \
-        --repo_env=TF_PYTHON_VERSION=3.14 \
         --define tflite_with_xnnpack=false \
         tensorflow/lite:libtensorflowlite.so \
         tensorflow/lite/tools/benchmark:benchmark_model \
