@@ -42,7 +42,8 @@ EXTRA_BAZEL_ARGS = " \
 do_compile[network] = "1"
 do_compile () {
     BAZEL_DEV_VERSION_OVERRIDE="7.7.0" \
-    TMPDIR="${TMPDIR}/bazel" \
+    BAZEL_WRKDIR="${BAZEL_DIR}" \
+    TMPDIR="${BAZEL_DIR}" \
     VERBOSE=yes \
     EXTRA_BAZEL_ARGS="${EXTRA_BAZEL_ARGS}" \
     ./compile.sh

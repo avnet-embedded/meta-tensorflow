@@ -5,16 +5,12 @@ DEPENDS:append:class-target = " python3"
 
 inherit bazel-base
 
-BAZEL_DIR ?= "${WORKDIR}/bazel"
-BAZEL_OUTPUTBASE_DIR ?= "${BAZEL_DIR}/output_base"
 export USER = "unused-bazel-user"
 export BAZEL_STARTUP_OPTIONS = "--output_user_root=${BAZEL_DIR}/user_root \
                    --output_base=${BAZEL_OUTPUTBASE_DIR} \
                    --bazelrc=${S}/bazelrc \
                    --batch  \
                   "
-
-BAZEL ?= "${BAZEL_DIR}/bazel"
 
 do_prepare_recipe_sysroot[postfuncs] += "do_install_bazel"
 do_install_bazel() {
@@ -152,25 +148,4 @@ inherit unsupportarch
 
 export YOCTO_NATIVE_SYSROOT = "${BAZEL_OUTPUTBASE_DIR}/external/yocto_compiler/recipe-sysroot-native"
 
-do_rm_work[prefuncs] += "clean_bazel"
-do_clean[prefuncs] += "clean_bazel"
-clean_bazel() {
-    #  Assure to run `rm -rf ${BAZEL_DIR}' could work
-    if [ -d ${BAZEL_DIR} ]; then
-        chmod -R +w ${BAZEL_DIR}
-    fi
-
-    if [ -d ${S} ]; then
-        cd ${S}
-        if [ -e ${BAZEL} ] && [ -e ${S}/bazelrc ]; then
-            ${BAZEL} clean
-        fi
-    fi
-    rm ${BAZEL_DIR} -rf
-}
-
-do_compile:append() {
-    #  Assure to run `rm -rf ${BAZEL_DIR}' could work
-    chmod -R +w ${BAZEL_DIR}
-}
 do_compile[network] = "1"
